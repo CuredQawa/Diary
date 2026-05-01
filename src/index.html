@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的日记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Custom Title Bar -->
+    <div class="titlebar" id="titlebar">
+      <div class="titlebar-drag">
+        <img src="../assets/icon.png" class="titlebar-icon" alt="icon">
+        <span class="titlebar-title">我的日记</span>
+      </div>
+      <div class="titlebar-controls">
+        <button class="titlebar-btn" id="btn-minimize" title="最小化">
+          <svg width="12" height="12" viewBox="0 0 12 12"><rect y="5" width="12" height="1.5" fill="currentColor"/></svg>
+        </button>
+        <button class="titlebar-btn" id="btn-maximize" title="最大化">
+          <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </button>
+        <button class="titlebar-btn titlebar-btn-close" id="btn-close" title="关闭">
+          <svg width="12" height="12" viewBox="0 0 12 12"><line x1="1" y1="1" x2="11" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="11" y1="1" x2="1" y2="11" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar" id="toolbar">
+      <div class="toolbar-left">
+        <button class="toolbar-btn active" id="btn-home" title="首页">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </button>
+        <button class="toolbar-btn" id="btn-calendar" title="日历">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>日历</span>
+        </button>
+        <button class="toolbar-btn" id="btn-messages" title="消息">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span>消息</span>
+          <span class="badge hidden" id="msg-badge"></span>
+        </button>
+      </div>
+      <div class="toolbar-center">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="搜索日记内容...">
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="toolbar-btn" id="btn-settings" title="设置">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main content area -->
+    <div class="main-layout">
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2>日记本</h2>
+          <button class="btn-icon" id="btn-add-journal" title="添加日记本">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+        <div class="journal-list" id="journal-list"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="content" id="content">
+        <!-- Welcome view -->
+        <div class="view active" id="view-welcome">
+          <div class="welcome">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            <h2>欢迎使用日记</h2>
+            <p>选择一个日记本或创建新日记本开始</p>
+          </div>
+        </div>
+
+        <!-- Entries list view -->
+        <div class="view" id="view-entries">
+          <div class="view-header">
+            <h2 id="entries-title">日记列表</h2>
+            <button class="btn-primary" id="btn-add-entry">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              添加日记
+            </button>
+          </div>
+          <div class="entries-list" id="entries-list"></div>
+        </div>
+
+        <!-- Editor view - Markdown -->
+        <div class="view" id="view-editor">
+          <div class="editor-header">
+            <button class="btn-back" id="btn-back-entries">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              返回
+            </button>
+            <input type="text" class="editor-title-input" id="editor-title" placeholder="输入日记标题...">
+            <div class="editor-actions">
+              <button class="btn-primary" id="btn-save-entry">保存</button>
+              <button class="btn-danger" id="btn-delete-entry">删除</button>
+            </div>
+          </div>
+          <div class="editor-toolbar">
+            <button class="editor-btn" id="btn-bold" title="加粗 (**文字**)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 4h8a4 4 0 014 4 4 4 0 01-4 4H6z"/><path d="M6 12h9a4 4 0 014 4 4 4 0 01-4 4H6z"/></svg>
+            </button>
+            <button class="editor-btn" id="btn-italic" title="斜体 (*文字*)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></svg>
+            </button>
+            <button class="editor-btn" id="btn-strikethrough" title="删除线 (~~文字~~)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4H9a3 3 0 00-3 3v0a3 3 0 003 3h6a3 3 0 013 3v0a3 3 0 01-3 3H8"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+            </button>
+            <div class="editor-separator"></div>
+            <button class="editor-btn" id="btn-heading" title="标题 (# 文字)">
+              <span style="font-weight:700;font-size:14px">H</span>
+            </button>
+            <button class="editor-btn" id="btn-quote" title="引用 (> 文字)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/></svg>
+            </button>
+            <button class="editor-btn" id="btn-code" title="行内代码 (`代码`)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button class="editor-btn" id="btn-codeblock" title="代码块 (```代码```)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10h8"/><path d="M8 14h4"/></svg>
+            </button>
+            <div class="editor-separator"></div>
+            <button class="editor-btn" id="btn-list" title="无序列表 (- 文字)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+            </button>
+            <button class="editor-btn" id="btn-ordered-list" title="有序列表 (1. 文字)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><text x="2" y="8" font-size="8" fill="currentColor" font-weight="600">1</text><text x="2" y="14" font-size="8" fill="currentColor" font-weight="600">2</text><text x="2" y="20" font-size="8" fill="currentColor" font-weight="600">3</text></svg>
+            </button>
+            <button class="editor-btn" id="btn-hr" title="分割线 (---)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/></svg>
+            </button>
+            <div class="editor-separator"></div>
+            <button class="editor-btn" id="btn-insert-image" title="插入图片 (![alt](url))">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>图片</span>
+            </button>
+            <button class="editor-btn" id="btn-insert-video" title="插入视频">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <span>视频</span>
+            </button>
+            <button class="editor-btn" id="btn-link" title="链接 ([文字](url))">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+            </button>
+            <button class="editor-btn" id="btn-table" title="插入表格">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+            </button>
+          </div>
+          <div class="editor-container">
+            <textarea class="editor-textarea" id="editor-body" placeholder="使用 Markdown 语法编写日记...&#10;&#10;# 标题&#10;**加粗** *斜体* ~~删除线~~&#10;- 列表项&#10;> 引用&#10;`代码`"></textarea>
+            <div class="editor-preview" id="editor-preview"></div>
+          </div>
+        </div>
+
+        <!-- Calendar view -->
+        <div class="view" id="view-calendar">
+          <div class="calendar-container">
+            <div class="calendar-header">
+              <button class="calendar-nav-btn" id="cal-prev-year" title="上一年">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+              </button>
+              <button class="calendar-nav-btn" id="cal-prev" title="上一月">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <div class="calendar-title">
+                <div class="custom-select-wrapper" id="cal-year-wrapper">
+                  <div class="custom-select-trigger" id="cal-year-trigger">
+                    <span id="cal-year-display">2026</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <div class="custom-select-dropdown hidden" id="cal-year-dropdown"></div>
+                </div>
+                <span class="calendar-title-label">年</span>
+                <div class="custom-select-wrapper" id="cal-month-wrapper">
+                  <div class="custom-select-trigger" id="cal-month-trigger">
+                    <span id="cal-month-display">1</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <div class="custom-select-dropdown hidden" id="cal-month-dropdown"></div>
+                </div>
+                <span class="calendar-title-label">月</span>
+              </div>
+              <button class="calendar-nav-btn" id="cal-next" title="下一月">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <button class="calendar-nav-btn" id="cal-next-year" title="下一年">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+              </button>
+              <button class="calendar-today-btn" id="cal-today">今天</button>
+            </div>
+            <div class="calendar-weekdays">
+              <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <div class="calendar-legend" id="calendar-legend"></div>
+          </div>
+          <div class="calendar-detail" id="calendar-detail">
+            <h3 id="cal-detail-title">选择日期查看日记</h3>
+            <div id="cal-detail-entries"></div>
+          </div>
+        </div>
+
+        <!-- Search results view -->
+        <div class="view" id="view-search">
+          <div class="view-header">
+            <h2>搜索结果</h2>
+            <span id="search-count"></span>
+          </div>
+          <div class="search-results" id="search-results"></div>
+        </div>
+
+        <!-- Messages view -->
+        <div class="view" id="view-messages">
+          <div class="view-header">
+            <h2>消息通知</h2>
+            <button class="btn-text" id="btn-clear-messages">清空消息</button>
+          </div>
+          <div class="messages-list" id="messages-list"></div>
+        </div>
+
+        <!-- Settings view -->
+        <div class="view" id="view-settings">
+          <div class="settings-container">
+            <h2>设置</h2>
+            <div class="settings-group">
+              <h3>外观</h3>
+              <div class="setting-item">
+                <label>主题</label>
+                <div class="theme-toggle">
+                  <button class="theme-btn active" data-theme="light">浅色</button>
+                  <button class="theme-btn" data-theme="dark">深色</button>
+                  <button class="theme-btn" data-theme="system">跟随系统</button>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group">
+              <h3>数据管理</h3>
+              <div class="setting-item">
+                <label>导出日记</label>
+                <button class="btn-primary" id="btn-export">导出为ZIP</button>
+              </div>
+              <div class="setting-item">
+                <label>导入日记</label>
+                <button class="btn-primary" id="btn-import">从ZIP导入</button>
+              </div>
+            </div>
+            <div class="settings-group">
+              <h3>特殊日子</h3>
+              <div class="setting-item">
+                <button class="btn-primary" id="btn-add-special-day">添加特殊日子</button>
+              </div>
+              <div class="special-days-list" id="special-days-list"></div>
+            </div>
+            <div class="settings-group">
+              <h3>数据目录</h3>
+              <div class="setting-item">
+                <label>数据存储位置</label>
+                <code id="data-path"></code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button class="btn-icon modal-close" id="modal-close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Export journal selection modal -->
+  <div class="modal-overlay hidden" id="export-overlay">
+    <div class="modal" id="export-modal">
+      <div class="modal-header">
+        <h3>选择要导出的日记本</h3>
+        <button class="btn-icon modal-close" id="export-close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="export-body"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="export-cancel">取消</button>
+        <button class="btn-primary" id="export-confirm">导出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
